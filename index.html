@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Escapa de Leyva</title>
+  <style>
+    body{
+      background:black;
+      color:white;
+      font-family:Arial;
+      text-align:center;
+    }
+    button{
+      margin:10px;
+      padding:10px 20px;
+      font-size:16px;
+      cursor:pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>ESCAPA DE LEYVA</h1>
+<p id="stats"></p>
+<p id="texto"></p>
+<div id="opciones"></div>
+
+<script>
+let vida = 100;
+let firmas = 0;
+let numero = 0;
+
+let eventos = [
+"ENCUENTRAS UN VECTOR",
+"UN LIBRO TIRADO EN EL SUELO?",
+"TE TROPIEZAS CON UNA PELUCA",
+"TIRAS POR ACCIDENTE UN DIARIO DE LEYVA CHICO",
+"PLANAS PLANAS PLANAS PLANAS PLANAS PLANAS....?",
+"EMPIEZA A SALIR UN GAS MISTERIOSO",
+"DE FONDO OYES EL SONIDO DE UN MUSTANG",
+"OYES UNA VOZ A LO LEJOS",
+"ESCUCHAS A LEYVA ARRIBA GRITANDOLE A UNOS JOVENES"
+];
+
+let usados = new Array(eventos.length).fill(false);
+let eventosRestantes = eventos.length;
+
+function mostrarTexto(msg){
+  document.getElementById("texto").innerText = msg;
+}
+
+function actualizarStats(){
+  document.getElementById("stats").innerText =
+  "Vida: " + vida + " | Firmas: " + firmas;
+}
+
+function mostrarOpciones(opciones){
+  let cont = document.getElementById("opciones");
+  cont.innerHTML = "";
+
+  opciones.forEach((op, i)=>{
+    let btn = document.createElement("button");
+    btn.innerText = op;
+    btn.onclick = ()=> elegirOpcion(i+1);
+    cont.appendChild(btn);
+  });
+}
+
+function iniciar(){
+  mostrarTexto("LEYVA TE HA ENCERRADO EN SU SOTANO,\nDESCUBRE UNA SALIDA");
+  setTimeout(siguienteEvento, 2000);
+}
+
+function siguienteEvento(){
+
+  if(vida <= 0 || firmas == 5 || eventosRestantes == 0){
+    return;
+  }
+
+  do{
+    numero = Math.floor(Math.random()*eventos.length);
+  }while(usados[numero]);
+
+  usados[numero] = true;
+  eventosRestantes--;
+
+  actualizarStats();
+  mostrarTexto(eventos[numero] + "\nQUE QUIERES HACER?");
+
+  if(numero==0){
+    mostrarOpciones([
+      "USARLO COMO MARTILLO PARA ROMPER LA PUERTA",
+      "INTENTAR CALCULAR SU DIRECCION \n Y VELOCIDAD EN UN PLANO CARTESIANO",
+      "COMERTELO"
+    ]);
+  } 
+  else if(numero==1){
+    mostrarOpciones([
+      "LEERLO TODO Y HACER UN CUESTIONARIO",
+      "USAR LA OUJI PARA REVIVIR A MAXWELL",
+      "PEDIRLE A CHATGPT QUE LO RESUMA"
+    ]);
+  }
+  else if(numero==2){
+    mostrarOpciones([
+      "PONERSELA A UN MANIQUI DE LEYA",
+      "DARLE UN ZAPE SABROSO",
+      "PONERTELA A TI MISMO"
+    ]);
+  }
+  else if(numero==3){
+    mostrarOpciones([
+      "LEERLO",
+      "QUEMARLO",
+      "IGNORARLO"
+    ]);
+  }
+  else if(numero==4){
+    mostrarOpciones([
+      "HACER PLANAS",
+      "HACER PLANAS CON LA LETRA GRANDE"
+    ]);
+  }
+  else if(numero==5){
+    mostrarOpciones([
+      "INHALARLO",
+      "HACERTE EL HEROE Y TAPAR LA FUGA",
+      "NO INHALARLO"
+    ]);
+  }
+  else if(numero==6){
+    mostrarOpciones([
+      "HACER COMO QUE NO OISTE",
+      "FELICITAR A LEYVA POR SU COCHE",
+      "LANZARLE UNA PIEDRA"
+    ]);
+  }
+  else if(numero==7){
+    mostrarOpciones([
+      "IGNORARLO",
+      "ACERCARTE",
+      "BESARLO CIEGAMENTE"
+    ]);
+  }
+  else if(numero==8){
+    mostrarOpciones([
+      "REIRTE",
+      "CALLARTE",
+      "APOYAR A LEYVA"
+    ]);
+  }
+}
+
+function elegirOpcion(opcion){
+
+  if(numero==0){
+    if(opcion==1){
+      mostrarTexto("NO HA FUNCIONADO, \nLA PUERTA DE LEYVA ESTA HECHA DE FRICCION");
+    }
+    if(opcion==2){
+      vida -= 20;
+      mostrarTexto("TE PASASTE POR UN MILIMETRO,LEYVA BAJA \nY TE COMIENZA A GRITAR, TU VIDA AHORA ES DE "+vida);
+    }
+    if(opcion==3){
+      firmas++;
+      mostrarTexto("PARECE QUE HA FUNCIONADO, ACUMULASTE UNA FIRMA\nAHORA TIENES "+firmas);
+    }
+  }
+
+  else if(numero==1){
+    if(opcion==1){
+      vida -= 20;
+      mostrarTexto("MALA IDEA, REPROBASTE EL EXAMEN\nTU VIDA AHORA ES DE "+vida);
+    }
+    if(opcion==2){
+      firmas++;
+      mostrarTexto("MAXWELL ES UN GRAN TIPO Y TE EXPLICA TODO, ACUMULASTE UNA FIRMA\nAHORA TIENES "+firmas);
+    }
+    if(opcion==3){
+      mostrarTexto("CHATGPT LE TIENE MIEDO A LEYVA, ASI QUE NO RESPONDE ");
+    }
+  }
+
+  else if(numero==2){
+    if(opcion==1){
+      firmas++;
+      mostrarTexto("LEYVA LO VE Y SE PONE FELIZ, ACUMULASTE UNA FIRMA\nAHORA TIENES "+firmas);
+    }
+    if(opcion==2){
+      mostrarTexto("NO PASA NADE PERO QUE RICO SE SINTIO ");
+    }
+    if(opcion==3){
+      vida -= 20;
+      mostrarTexto("LEYVA TE VE Y TE TIENE ENVIDIA ASI QUE TE GOLPEA \nTU VIDA AHORA ES DE "+vida);
+    }
+  }
+
+  else if(numero==3){
+    if(opcion==1){
+      vida -= 20;
+      mostrarTexto("LEYVA TE VE Y SE PONE A LLORAR, TE ENTERAS DE SU TRISTE PASADO \nLEYVA SABE QUE ESTO NO PUEDE SALIR A LA LUZ, POR ESO TE GOPLEA\nTU VIDA AHORA ES DE "+vida);
+    }
+    if(opcion==2){
+      firmas++;
+      mostrarTexto("JAMAS TE ENTERARAS DE SU HISTORIA, PERO LEYVA LO AGRADECE, ACUMULASTE UNA FIRMA\nAHORA TIENES "+firmas);
+    }
+    if(opcion==3){
+      mostrarTexto("NO PASO NADA");
+    }
+  }
+
+  else if(numero==4){
+    if(opcion==1){
+      mostrarTexto("LEYVA BAJA A CALIFICARTELAS, TODO NORMAL");
+    }
+    if(opcion==2){
+      vida -= 20;
+      mostrarTexto("QUE HICISTE, LEYVA SE DA CUENTA DE TU TRUCO\nTU VIDA AHORA ES DE "+vida);
+    }
+  }
+
+  else if(numero==5){
+    if(opcion==1){
+      firmas++;
+      mostrarTexto("GRAN IDEA AHORA ALUCINAS QUE ERES UN HEROE Y QUE SALVASTE A TODOS,LEYVA ESTA ORGULLOSO, ACUMULASTE UNA FIRMA\nAHORA TIENES "+firmas);
+    }
+    if(opcion==2){
+      mostrarTexto("TAPASTE LA FUGA, NO SUCEDIO NADA MAS");
+    }
+    if(opcion==3){
+      vida -= 20;
+      mostrarTexto("DEJASTE DE RESPIRAR Y CASI TE MUERES\nTU VIDA AHORA ES DE "+vida);
+    }
+  }
+
+  else if(numero==6){
+    if(opcion==1){
+      mostrarTexto("BUENA IDEA, YA NO TENDRAS QUE ESCUCHAR LA PLATICA DE LEYVA");
+    }
+    if(opcion==2){
+      firmas++;
+      mostrarTexto("LEYVA SE PONE FELIZ DE QUE ALGUIEN SI LE HIZO CASO, ACUMULASTE UNA FIRMA\nAHORA TIENES "+firmas);
+    }
+    if(opcion==3){
+      vida -= 20;
+      mostrarTexto("JAMAS ATAQUES AL COCHE QUE LEYVA SE COMPRO CON SU PRIMER SUELDO\nTU VIDA AHORA ES DE "+vida);
+    }
+  }
+
+  else if(numero==7){
+    if(opcion==1){
+      mostrarTexto("VIVIRAS CON LA DUDA DE QUIEN ERA");
+    }
+    if(opcion==2){
+      vida -= 20;
+      mostrarTexto("TE ACERCAS Y ES EL MISMISIMO PEREZ MONTIEL, QUE TAMBIEN FUE SECUESTRADO\nEL TE PIDE AYUDA PERO LEYVA SE DA CUENTA Y LOS CASTIGA\nTU VIDA AHORA ES DE "+vida);
+    }
+    if(opcion==3){
+      firmas++;
+      mostrarTexto("LA VOZ TERMINO SIENDO PEREZ MONTIEL, POR BESARLO DECIDE DARTE TODO SU PODER, ACUMULASTE UNA FIRMA\nAHORA TIENES "+firmas);
+    }
+  }
+
+  else if(numero==8){
+    if(opcion==1){
+      mostrarTexto("LEYVA NO LE TOMA IMPORTANCIA A TU RISA");
+    }
+    if(opcion==2){
+      firmas++;
+      mostrarTexto("CALLADITO TE VES MAS BONITO, ACUMULASTE UNA FIRMA\nAHORA TIENES "+firmas);
+    }
+    if(opcion==3){
+      vida -= 20;
+      mostrarTexto("POR INTENTAR QUEDAR BIEN, LEYVA TE HACE UNA PLATICA INTERMINABLE DE LOS JOVENES\nTU VIDA AHORA ES DE "+vida);
+    }
+  }
+
+  setTimeout(()=>{
+
+    if(vida <= 0){
+      mostrarTexto("LEYVA HA TERMINADO CON TU MISERA EXISTENCIA");
+      document.getElementById("opciones").innerHTML = "";
+      return;
+    }
+
+    if(firmas == 5){
+      mostrarTexto("LAS CINCO FIRMAS HACEN QUE TE GANES\nEL RESPETO DE LEYVA, ERES LIBRE");
+      document.getElementById("opciones").innerHTML = "";
+      return;
+    }
+
+    if(eventosRestantes == 0){
+      mostrarTexto("NO LOGRASTE CONSEGUIR LAS 5 FIRMAS...\nLEYVA TE DEJA ATRAPADO PARA SIEMPRE 💀");
+      document.getElementById("opciones").innerHTML = "";
+      return;
+    }
+
+    siguienteEvento();
+
+  },6000); // 🔥 AQUI ESTA EL CAMBIO
+
+}
+
+iniciar();
+</script>
+
+</body>
+</html>
